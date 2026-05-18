@@ -1,24 +1,28 @@
 cmake_minimum_required(VERSION 3.0.2)
-project(services_quiz)
+project(actions_quiz)
 
 find_package(catkin REQUIRED COMPONENTS
   rospy
   std_msgs
-  message_generation
+  geometry_msgs
+  actionlib
+  actionlib_msgs
 )
 
-add_service_files(
+add_action_files(
+  DIRECTORY action
   FILES
-  MoveInTriangle.srv
+  ZborDrona.action
 )
 
 generate_messages(
   DEPENDENCIES
   std_msgs
+  actionlib_msgs
 )
 
 catkin_package(
-  CATKIN_DEPENDS rospy std_msgs message_runtime
+  CATKIN_DEPENDS rospy std_msgs geometry_msgs actionlib actionlib_msgs
 )
 
 include_directories(
